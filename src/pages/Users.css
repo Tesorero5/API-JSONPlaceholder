@@ -1,0 +1,29 @@
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-lg);
+}
+
+.users-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+}
+
+.users-page__subtitle {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+
+.users-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-gutter-md);
+}
+
+@media (max-width: 1023px) {
+  .users-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,94 @@
+.post-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-gutter-md);
+  padding: var(--space-gutter-lg);
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--transition-state),
+    background-color var(--transition-state);
+}
+
+.post-card:hover {
+  border-color: var(--color-outline);
+  background-color: var(--color-surface-container-low);
+}
+
+.post-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-sm);
+}
+
+.post-card__title {
+  font-size: var(--font-size-title-md);
+  line-height: var(--line-height-title-md);
+  color: var(--color-on-surface);
+  overflow-wrap: break-word;
+}
+
+.post-card__excerpt {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  overflow-wrap: break-word;
+}
+
+.post-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gutter-sm);
+}
+
+.post-card__edit-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-gutter-sm) var(--space-gutter-md);
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-label-lg);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-state),
+    border-color var(--transition-state),
+    color var(--transition-state);
+}
+
+.post-card__edit-link:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.post-card__edit-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-primary);
+  outline-offset: var(--outline-offset-focus);
+  border-radius: var(--radius-default);
+}
+
+.post-card__delete-btn {
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-error);
+}
+
+.post-card__delete-btn:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.post-card__delete-btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-error);
+  outline-offset: var(--outline-offset-focus);
+}

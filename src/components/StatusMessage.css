@@ -1,0 +1,44 @@
+.status-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-gutter-sm);
+  padding: var(--space-gutter-xl) var(--space-gutter-lg);
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+  color: var(--color-on-surface-variant);
+  text-align: center;
+  animation: surface-enter var(--motion-surface-duration)
+    var(--motion-surface-easing);
+}
+
+.status-message__text {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-message--error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  box-shadow: none;
+}
+
+.status-message__spinner {
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--spinner-border-width) solid var(--color-surface-variant);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: status-spin var(--motion-spin-duration) linear infinite;
+}
+
+@keyframes status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

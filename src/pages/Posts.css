@@ -1,0 +1,87 @@
+.posts-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-lg);
+}
+
+.posts-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-gutter-md);
+}
+
+.posts-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+}
+
+.posts-page__subtitle {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+
+.posts-page__create-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: var(--space-gutter-sm) var(--space-gutter-md);
+  border-radius: var(--radius-default);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-label-lg);
+  text-decoration: none;
+  transition: background-color var(--transition-state);
+}
+
+.posts-page__create-link:hover {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.posts-page__create-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-primary);
+  outline-offset: var(--outline-offset-focus);
+  border-radius: var(--radius-default);
+}
+
+.posts-page__success {
+  padding: var(--space-gutter-md) var(--space-gutter-lg);
+  border: var(--border-width-thin) solid var(--color-success);
+  border-radius: var(--radius-md);
+  background-color: var(--color-success-container);
+  color: var(--color-on-success-container);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body-md);
+  animation: surface-enter var(--motion-surface-duration)
+    var(--motion-surface-easing);
+}
+
+.posts-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-gutter-md);
+}
+
+@media (max-width: 1023px) {
+  .posts-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .posts-page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .posts-page__create-link {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,83 @@
+.user-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-gutter-md);
+  padding: var(--space-gutter-lg);
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--transition-state),
+    background-color var(--transition-state);
+}
+
+.user-card:hover {
+  border-color: var(--color-outline);
+  background-color: var(--color-surface-container-low);
+}
+
+.user-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+}
+
+.user-card__username {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: var(--space-gutter-xs) var(--space-gutter-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-mono-sm);
+}
+
+.user-card__name {
+  font-size: var(--font-size-title-md);
+  line-height: var(--line-height-title-md);
+  color: var(--color-on-surface);
+}
+
+.user-card__email {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  word-break: break-word;
+}
+
+.user-card__link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: var(--space-gutter-sm) var(--space-gutter-md);
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-primary);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-label-lg);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-state),
+    border-color var(--transition-state),
+    color var(--transition-state);
+}
+
+.user-card__link:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.user-card__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-primary);
+  outline-offset: var(--outline-offset-focus);
+  border-radius: var(--radius-default);
+}
