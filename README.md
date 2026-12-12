@@ -1,16 +1,72 @@
-# React + Vite
+# api-jsonplaceholder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web que consume la API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/) para consultar usuarios y gestionar publicaciones (crear, editar y eliminar).
 
-Currently, two official plugins are available:
+**Demo en producción:** https://api-json-placeholder-ten.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Página de inicio con información general de la aplicación.
+- Listado de usuarios y detalle de cada usuario con sus publicaciones.
+- Listado de publicaciones.
+- Formularios para crear y editar publicaciones, con validación de campos obligatorios.
+- Eliminación de publicaciones con confirmación.
+- Mensajes claros al crear, editar o eliminar, cuando no hay datos y cuando la API falla.
+- Indicador de carga en todas las consultas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> JSONPlaceholder simula las operaciones POST, PUT y DELETE: responde correctamente, pero no guarda los cambios en el servidor.
 
-## Expanding the ESLint configuration
+## Tecnologías
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React + Vite (JavaScript)
+- React Router DOM
+- Axios
+- CSS con variables (sin librerías de UI)
+
+## Requisitos
+
+- Node.js 20.19 o superior (o 22.12 o superior)
+- [pnpm](https://pnpm.io/)
+
+## Instalación y ejecución
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Otros comandos:
+
+```bash
+pnpm build     # genera la versión de producción en dist/
+pnpm preview   # sirve localmente la versión de producción
+pnpm lint      # revisa el código con ESLint
+```
+
+## Estructura del proyecto
+
+```
+src/
+├── api/          Configuración de Axios y funciones de cada endpoint
+├── components/   Componentes reutilizables (layout, tarjetas, formulario, estados)
+├── hooks/        Hooks personalizados
+├── pages/        Páginas de la aplicación
+├── styles/       Estilos globales y variables CSS
+├── App.jsx       Definición de rutas
+└── main.jsx      Punto de entrada
+```
+
+## Rutas
+
+| Ruta               | Descripción                    |
+| ------------------ | ------------------------------ |
+| `/`                | Inicio                         |
+| `/users`           | Listado de usuarios            |
+| `/users/:id`       | Detalle de usuario             |
+| `/posts`           | Listado de publicaciones       |
+| `/posts/new`       | Crear publicación              |
+| `/posts/:id/edit`  | Editar publicación             |
+
+## Despliegue
+
+El proyecto está desplegado en [Vercel](https://vercel.com/). El archivo `vercel.json` redirige todas las rutas a `index.html` para que React Router funcione al recargar la página o abrir un enlace directo.
