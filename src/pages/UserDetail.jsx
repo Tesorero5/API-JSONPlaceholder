@@ -44,6 +44,12 @@ function UserDetail() {
     let isActive = true
 
     async function fetchUserDetail() {
+      setLoading(true)
+      setUser(null)
+      setPosts([])
+      setError('')
+      setPostsError('')
+
       try {
         const [userResult, postsResult] = await Promise.allSettled([
           getUserById(id),

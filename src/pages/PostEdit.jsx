@@ -24,6 +24,13 @@ function PostEdit() {
     let isActive = true
 
     async function fetchPost() {
+      setLoading(true)
+      setPost(null)
+      setLoadError('')
+      setNotFound(false)
+      setSubmitError('')
+      setSuccessMessage('')
+
       try {
         const data = await getPostById(id)
         if (!isActive) return

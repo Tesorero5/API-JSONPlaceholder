@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getPosts } from '../api/postsApi.js'
 import EmptyState from '../components/EmptyState.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
@@ -12,11 +12,23 @@ import './Posts.css'
  * Página de listado de publicaciones obtenidas desde la API.
  */
 function Posts() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const pendingCreatedPostRef = useRef(location.state?.createdPost ?? null)
+  const [createdSuccess] = useState(
+    () => location.state?.feedbackMessage ?? '',
+  )
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const { deletingId, deleteError, deleteSuccess, handleDeletePost } =
     useDeletePost(setPosts)
+
+  useEffect(() => {
+    if (location.state?.feedbackMessage || location.state?.createdPost) {
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [location.pathname, location.state, navigate])
 
   useEffect(() => {
     let isActive = true
@@ -25,7 +37,15 @@ function Posts() {
       try {
         const data = await getPosts()
         if (isActive) {
-          setPosts(Array.isArray(data) ? data : [])
+          const fetchedPosts = Array.isArray(data) ? data : []
+          const createdPost = pendingCreatedPostRef.current
+          const nextPosts =
+            createdPost &&
+            !fetchedPosts.some((item) => item.id === createdPost.id)
+              ? [createdPost, ...fetchedPosts]
+              : fetchedPosts
+
+          setPosts(nextPosts)
           setError('')
         }
       } catch (err) {
@@ -49,6 +69,8 @@ function Posts() {
     }
   }, [])
 
+  const successMessage = deleteError ? '' : deleteSuccess || createdSuccess
+
   return (
     <section className="posts-page">
       <header className="posts-page__header">
@@ -64,18 +86,18 @@ function Posts() {
         </Link>
       </header>
 
+      {!error && successMessage && (
+        <div className="posts-page__success" role="status" aria-live="polite">
+          {successMessage}
+        </div>
+      )}
+
       {loading && <LoadingIndicator message="Cargando publicaciones..." />}
 
       {!loading && error && <ErrorMessage message={error} />}
 
       {!loading && !error && deleteError && (
         <ErrorMessage message={deleteError} />
-      )}
-
-      {!loading && !error && deleteSuccess && (
-        <div className="posts-page__success" role="status" aria-live="polite">
-          {deleteSuccess}
-        </div>
       )}
 
       {!loading && !error && posts.length === 0 && (
